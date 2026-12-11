@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      :root {
+        --bg: #16181d;
+        --panel: #1e2128;
+        --panel-2: #252932;
+        --line: #323844;
+        --text: #e8eaf0;
+        --muted: #98a0b0;
+        --accent: #2f6df6;
+        --ok: #24b47e;
+        --danger: #ef4444;
+      }
+      body.light {
+        --bg: #f4f6fa;
+        --panel: #ffffff;
+        --panel-2: #eef1f7;
+        --line: #d8dde7;
+        --text: #1a1d24;
+        --muted: #6b7385;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        width: 420px;
+        height: 600px;
+        background: var(--bg);
+        color: var(--text);
+        font: 13px/1.45 "Segoe UI", system-ui, sans-serif;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      header .logo {
+        width: 30px; height: 30px; border-radius: 8px; background: #c1272d;
+        display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px;
+      }
+      header h1 { font-size: 15px; margin: 0; font-weight: 700; line-height: 1.1; }
+      header h1 small { display: block; font-size: 10px; color: var(--muted); font-weight: 500; letter-spacing: .06em; }
+      header .spacer { flex: 1; }
+      .icon-btn {
+        border: 1px solid var(--line); background: var(--panel); color: var(--text);
+        width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 14px;
+      }
+      main { flex: 1; overflow-y: auto; padding: 12px 14px 18px; }
+      .tabpage { display: none; }
+      .tabpage.active { display: block; }
+      .card {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+        padding: 12px; margin-bottom: 12px;
+      }
+      .switch-row { display: flex; align-items: center; gap: 10px; }
+      .switch-row .label { flex: 1; font-weight: 600; }
+      .switch {
+        position: relative; width: 46px; height: 26px; border-radius: 999px;
+        background: var(--panel-2); border: 1px solid var(--line); cursor: pointer; flex: none;
+      }
+      .switch::after {
+        content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px;
+        border-radius: 50%; background: var(--muted); transition: transform .16s, background .16s;
+      }
+      .switch.on { background: var(--accent); border-color: var(--accent); }
+      .switch.on::after { transform: translateX(20px); background: #fff; }
+      .collapse { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+      .collapse.collapsed > .body { display: none; }
+      .collapse > .head {
+        display: flex; align-items: center; gap: 8px; cursor: pointer;
+        font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+      }
+      .collapse > .head .chev { margin-left: auto; transition: transform .15s; }
+      .collapse.collapsed > .head .chev { transform: rotate(-90deg); }
+      label.field { display: block; margin: 10px 0 4px; font-size: 11px; color: var(--muted); font-weight: 600; }
+      input[type="text"], input[type="password"], input[type="number"], select {
+        width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line);
+        background: var(--panel-2); color: var(--text); font: inherit;
+      }
+      .btnrow { display: flex; gap: 8px; margin-top: 10px; }
+      button.btn {
+        flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line);
+        background: var(--panel-2); color: var(--text); cursor: pointer; font-weight: 600; font-size: 12px;
+      }
+      button.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      button.btn.danger { color: var(--danger); }
+      .langgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+      .check { display: flex; align-items: center; gap: 8px; background: var(--panel-2);
+        border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; cursor: pointer; font-size: 12px; }
+      .check input { accent-color: var(--accent); }
+      .hint { color: var(--muted); font-size: 11px; margin-top: 8px; }
+      .status { font-size: 11px; min-height: 14px; margin-top: 8px; }
+      .status.ok { color: var(--ok); }
+      .status.err { color: var(--danger); }
+      footer { display: flex; gap: 6px; padding: 8px 10px; border-top: 1px solid var(--line); background: var(--panel); }
+      .tab {
+        flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+        padding: 9px 4px; border-radius: 10px; border: none; background: transparent;
+        color: var(--muted); font-weight: 700; font-size: 11px; letter-spacing: .06em; cursor: pointer;
+      }
+      .tab.active { background: var(--accent); color: #fff; }
+      .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">翻</div>
+      <h1>Manga Panel Translator<small>BYOK - OCR lokal + LLM</small></h1>
+      <div class="spacer"></div>
+      <button class="icon-btn" id="theme" title="Ganti tema">◐</button>
+    </header>
+
+    <main>
+      <section class="tabpage active" id="page-translate">
+        <div class="card">
+          <div class="switch-row">
+            <span class="label" id="siteLabel">Aktifkan di halaman ini</span>
+            <div class="switch" id="siteSwitch"></div>
+          </div>
+          <div class="hint" id="siteHost">-</div>
+        </div>
+
+        <div class="card" id="byok">
+          <div class="collapse collapsed">
+            <div class="head">Bring your own key <span class="chev">▾</span></div>
+            <div class="body">
+              <label class="field" for="baseUrl">Base URL (OpenAI-compatible)</label>
+              <input id="baseUrl" type="text" placeholder="https://api.openai.com/v1" />
+              <label class="field" for="model">Model name</label>
+              <div class="btnrow" style="margin-top:0">
+                <input id="model" type="text" placeholder="gpt-4o-mini" list="modelList" />
+                <button class="btn" id="listModels" style="flex:0 0 auto">Daftar</button>
+              </div>
+              <datalist id="modelList"></datalist>
+              <label class="field" for="apiKey">API key</label>
+              <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+              <label class="field" for="preset">Preset tersimpan</label>
+              <select id="preset"><option value="">Tidak ada</option></select>
+              <div class="btnrow">
+                <button class="btn" id="presetAdd">Tambah</button>
+                <button class="btn" id="presetSave">Simpan ke preset</button>
+                <button class="btn danger" id="presetClear">Hapus</button>
+              </div>
+              <div class="btnrow">
+                <button class="btn primary" id="test">Tes koneksi</button>
+              </div>
+              <div class="status" id="testStatus"></div>
+            </div>
+          </div>
+          <div class="collapse collapsed">
+            <div class="head">Source language whitelist <span class="chev">▾</span></div>
+            <div class="body">
+              <div class="langgrid" id="langGrid"></div>
+              <div class="hint">Hanya bahasa terpilih yang di-OCR. Diabaikan bila "Bahasa sumber" diisi selain Auto.</div>
+            </div>
+          </div>
+          <div class="collapse collapsed">
+            <div class="head">Terjemahan <span class="chev">▾</span></div>
+            <div class="body">
+              <label class="field" for="sourceLang">Bahasa sumber</label>
+              <select id="sourceLang">
+                <option value="auto">Auto (deteksi)</option>
+                <option value="ja">Japanese</option>
+                <option value="zh">Chinese (Simplified)</option>
+                <option value="ko">Korean</option>
+                <option value="en">English</option>
+              </select>
+              <label class="field" for="targetLang">Bahasa target</label>
+              <select id="targetLang">
+                <option>English</option>
+                <option>Indonesian</option>
+                <option>Japanese</option>
+                <option>Chinese (Simplified)</option>
+                <option>Korean</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="switch-row" style="margin-bottom:8px">
+            <span class="label">Auto translate saat scroll</span>
+            <div class="switch" id="autoSwitch"></div>
+          </div>
+          <div class="btnrow">
+            <button class="btn primary" id="runPage">Terjemahkan halaman</button>
+            <button class="btn" id="runAll">Semua gambar</button>
+          </div>
+          <div class="btnrow">
+            <button class="btn danger" id="clearPage">Hapus overlay</button>
+          </div>
+          <div class="status" id="runStatus"></div>
+        </div>
+      </section>
+
+      <section class="tabpage" id="page-settings">
+        <div class="card">
+          <div class="switch-row">
+            <span class="label">Auto translate di semua situs</span>
+            <div class="switch" id="allSwitch"></div>
+          </div>
+          <div class="switch-row" style="margin-top:12px">
+            <span class="label">Baca gambar dengan model vision</span>
+            <div class="switch" id="visionSwitch"></div>
+          </div>
+          <div class="hint">Model melihat gambarnya sendiri, bukan cuma teks OCR. Lebih akurat. Matikan bila model tidak mendukung gambar.</div>
+          <div class="switch-row" style="margin-top:12px">
+            <span class="label">Tutup seluruh balon</span>
+            <div class="switch" id="coverSwitch"></div>
+          </div>
+          <div class="hint">Kotak putih menutupi seluruh area teks asli. Mati: kotak hanya sebesar terjemahan.</div>
+          <div class="switch-row" style="margin-top:12px">
+            <span class="label">Unduh otomatis hasil terjemahan</span>
+            <div class="switch" id="downloadSwitch"></div>
+          </div>
+          <div class="hint">Setiap gambar yang selesai diterjemahkan langsung disimpan ke folder unduhan. Tombol Unduh di panel halaman menyimpan yang terlihat saja.</div>
+          <div class="row2" style="margin-top:10px">
+            <div>
+              <label class="field" for="fontSize">Font maks (px)</label>
+              <input id="fontSize" type="number" min="8" max="28" />
+            </div>
+            <div>
+              <label class="field" for="minConfidence">Min confidence OCR</label>
+              <input id="minConfidence" type="number" min="20" max="90" />
+            </div>
+          </div>
+          <label class="field" for="maxSide">Resolusi OCR maks (px)</label>
+          <input id="maxSide" type="number" min="800" max="3200" step="100" />
+          <div class="btnrow">
+            <button class="btn primary" id="saveSettings">Simpan</button>
+            <button class="btn" id="openOptions">Options lengkap</button>
+          </div>
+          <div class="status" id="setStatus"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <button class="tab active" data-tab="translate">翻 TRANSLATE</button>
+      <button class="tab" data-tab="settings">⚙ SETTINGS</button>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

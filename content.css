@@ -1,0 +1,7 @@
+#mt-panel-host {
+  position: fixed !important;
+  right: 18px !important;
+  bottom: 18px !important;
+  z-index: 2147483646 !important;
+  font-family: system-ui, sans-serif !important;
+}

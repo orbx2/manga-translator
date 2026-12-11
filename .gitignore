@@ -1,0 +1,26 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Logs and temp
+*.log
+*.tmp
+node_modules/
+
+# Dev test artifacts
+dev/page.*
+boxes.html
+
+# Local AI agent / editor tooling
+.claude/
+.cursor/
+.gemini/
+.trail/
+AGENTS.md
+GEMINI.md
+opencode.json

@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Manga Panel Translator (LLM OCR)",
+  "version": "1.0.6",
+  "description": "OCR manga/manhwa panels in the page, then translate the text with an OpenAI-compatible LLM API. Overlay stays on the art.",
+  "minimum_chrome_version": "116",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "contextMenus",
+    "offscreen",
+    "downloads"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "commands": {
+    "translate-image": {
+      "suggested_key": { "default": "Alt+Shift+Z" },
+      "description": "Translate the image under the cursor"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["lang/*", "vendor/*", "icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
